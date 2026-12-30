@@ -4,7 +4,7 @@ Review pull requests, fix failing CI, or run any task with [Aronce](https://aron
 
 ## Setup
 
-1. In Aronce, add the repository, then create a token in **Organization Settings → API tokens**.
+1. In Aronce, add the repository, then create a token in **Organization Settings → API tokens**. It needs **Full access** to deliver by itself (`deliver: true`, the default); **Start runs** is enough with `deliver: false`.
 2. In GitHub, add it as a repository secret named `ARONCE_TOKEN`.
 3. Add a workflow, for example one from [`examples/`](examples).
 
@@ -42,7 +42,3 @@ Review pull requests, fix failing CI, or run any task with [Aronce](https://aron
 `mission-id`, `status`, `verified` (`true`/`false`) and `pull-request-url`. Each run also writes a summary to the job page.
 
 The job fails only when the run fails or is cancelled. A run waiting on you (questions, or paused for credits) shows a warning and passes.
-
-## Publishing
-
-This folder is the whole action. To make `uses: aronce/action@v1` work, copy it to the root of a public `aronce/action` repository, then tag a release `v1`.
